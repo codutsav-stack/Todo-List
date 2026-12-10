@@ -35,6 +35,10 @@ li{
     padding: 10px;
     border-bottom: 1px solid #eee;
 }
-.deleteBtn{
+.delBtn{
     background: red;
+}
+.done{
+    text-decoration: line-through;
+    opacity: 0.6;
 }
