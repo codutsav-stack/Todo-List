@@ -1,34 +1,30 @@
+const input = document.getElementById("taskInput");
+const addBtn = document.getElementById("addBtn");
+const list = document.getElementById("taskList");
 
-let taskInput = document.getElementById("taskInput");
-let addBtn = document.getElementById("addBtn");
-let taskList = document.getElementById("taskList");
+let tasks = [];
 
-addBtn.addEventListener("click", function() {
+function render() {
+  list.innerHTML = "";
+  tasks.forEach((task, index) => {
+    const li = document.createElement("li");
+    li.textContent = task.text;
+    if (task.done) li.classList.add("done");
 
-    let task = taskInput.value;
-
-    if (task === "") {
-        alert("Please enter a task");
-        return;
-    }
-
-    let li = document.createElement("li");
-
-    li.innerText = task;
-
-    let deleteBtn = document.createElement("button");
-
-    deleteBtn.innerText = "Delete";
-    deleteBtn.className = "deleteBtn";
-
-    deleteBtn.addEventListener("click", function() {
-        li.remove();
+    li.addEventListener("click", () => {
+      task.done = !task.done;
+      render();
     });
 
-    li.appendChild(deleteBtn);
+    const delBtn = document.createElement("button");
+    delBtn.textContent = "❌";
+    delBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      tasks.splice(index, 1);
+      render();
+    });
 
-    taskList.appendChild(li);
-
-    taskInput.value = "";
-
-});
+    li.appendChild(delBtn);
+    list.appendChild(li);
+  });
+}
