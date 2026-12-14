@@ -23,7 +23,7 @@ Then open `index-html` in your browser.
 
 ## Future Improvements
 - Edit existing tasks
-- Dark Mode
+
 - Task Filters (all/ active / completed)
 
 ## Contributing
